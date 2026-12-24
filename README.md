@@ -1,92 +1,159 @@
-# Playground
+<div align="center">
 
-A Windows desktop app for running Claude Code and Codex agents side by side. Every agent is a small character on a canvas: you can see who is working, who needs you and who has finished, open any of them as a chat, and pass what one knows to another.
+<img src="docs/banner.webp" alt="Playground: your Claude Code and Codex agents, side by side on one canvas" width="100%">
 
-It runs the `claude` and `codex` programs already on your computer, signed in as you, so agents count toward your own plan. This is an independent project. It isn't made, endorsed or supported by Anthropic or OpenAI.
+<br><br>
+
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-2E5D9E?style=for-the-badge)
+![Electron](https://img.shields.io/badge/Electron-45-2B2D2C?style=for-the-badge&logo=electron&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22%2B-2B2D2C?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Page](https://img.shields.io/badge/page-plain%20JavaScript-2B2D2C?style=for-the-badge&logo=javascript&logoColor=white)
+
+![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-E0AD62?style=flat-square)
+![Works with Codex](https://img.shields.io/badge/works%20with-Codex-E0AD62?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/Tusharkaushik1106/agent-playground?style=flat-square&color=799C92)
+![Stars](https://img.shields.io/github/stars/Tusharkaushik1106/agent-playground?style=flat-square&color=799C92)
+
+**A desktop app where every coding agent is a small character you can see, talk to and direct.**
+
+[Install](#install) · [What you can do](#what-you-can-do) · [Shortcuts](#shortcuts) · [How it works](#how-it-works) · [Privacy](#privacy-and-billing)
+
+</div>
+
+<br>
+
+<img src="docs/canvas.webp" alt="The canvas: a main agent below its team. One agent holds up a question, one is painting, and three helpers stand above their parent." width="100%">
+
+At a glance you know who is working, who has finished and who needs you. Open any agent and it becomes a full conversation. Close it and it drops back onto the canvas and carries on.
+
+It runs the `claude` and `codex` programs you already have, signed in as you.
+
+<br>
+
+## What you can do
+
+### Pass everything one agent knows to another
+
+<img src="docs/thread.gif" alt="Pulling a thread of yarn from one agent to another" width="100%">
+
+Pull a thread out of an agent and drop it on another.
+
+| Drop it on | What happens |
+|---|---|
+| **An empty spot** | A new agent starts with an exact copy of the whole conversation. No message is sent, so it uses none of your plan |
+| **An agent you have briefed** | It reads the conversation, then does what you told it to |
+| **Anyone, while the first is still working** | The thread waits, and passes everything on when it finishes |
+
+Claude and Codex can pass context to each other.
+
+### Talk to your agents
+
+<img src="docs/conversation.webp" alt="A conversation, with the agent sitting on the edge of the sheet" width="100%">
+
+Steps fold into one line, with diffs and output a click away. Approvals, questions and plans appear in the conversation. Attach files, or preview the pages, images and documents an agent makes beside the chat.
+
+### Use commands as you do in the command line
+
+<img src="docs/commands.webp" alt="The /model screen, driven by the arrow keys" width="78%">
+
+Type `/` and use the arrows, <kbd>Tab</kbd> and <kbd>Enter</kbd>.
+
+`/model` `/effort` `/usage` `/context` `/permissions` `/mcp` `/resume` `/agents` `/skills` `/outfit` `/help`, plus every command and skill Claude Code offers in that folder.
+
+### Give one agent a team
+
+A **main agent** can see and direct everyone. It starts agents, gives them work, passes context between them and tells you what came back. Have as many as you like, each with its own team.
+
+### Be told when it matters
+
+Windows notifies you when an agent asks something, needs approval, finishes or fails, and when a new version of Claude Code or Codex is out. Only while you are looking elsewhere, and one click takes you there.
+
+### Dress them up
+
+<img src="docs/wardrobe.webp" alt="The wardrobe, showing a pirate, a ninja, a knight and others" width="62%">
+
+50 outfits, given out at random so agents are easy to tell apart. They read, type, forge and paint while they work, and fish, juggle or strum when they have nothing to do.
+
+<br>
 
 ## Install
 
-You need Windows, [Node.js](https://nodejs.org) 22 or newer to build it, and at least one of Claude Code or Codex installed and signed in.
+**You need** Windows, [Node.js](https://nodejs.org) 22 or newer, and [Claude Code](https://code.claude.com/docs) or [Codex](https://github.com/openai/codex) installed and signed in.
 
 ```powershell
+git clone https://github.com/Tusharkaushik1106/agent-playground.git
+cd agent-playground
 npm install
 npm run build
 ```
 
-Then run `dist\Playground Setup 1.0.0.exe`. It adds Playground to your Start menu and desktop. The installer isn't signed, so Windows may ask before running it. To try the app without installing, use `npm start`.
+Then run `dist\Playground Setup 1.0.0.exe`. Playground appears in your Start menu and on your desktop.
 
-When you close the window it stays in the tray while agents are busy, then shuts down by itself.
+> [!NOTE]
+> The installer isn't signed, so Windows may ask before running it. To try the app without installing, use `npm start`.
 
-## On the canvas
+Closing the window leaves busy agents working in the tray. With nothing to do, it shuts down by itself after a minute.
 
-| To | Do this |
+<br>
+
+## Shortcuts
+
+| Key | On the canvas |
 |---|---|
-| Add an agent | Press the plus (or `N`), choose Claude or Codex, choose a folder |
-| Add one in a particular spot | Right-click the canvas there |
-| Create a main agent | Right-click the canvas, choose **New main agent**, type its name |
-| Talk to a main agent | Type in the bar at the bottom (or press `/`). With several, the small character in the bar switches between them |
-| Move an agent to another team | Right-click it, **Change team** |
-| Give one agent everything another knows | Point at it, then drag the loose end of yarn that appears to another agent, or to an empty spot for a new one |
-| Line everyone up | Press the sort button at the bottom right (or `S`, or type `sort` in the bar). Undo puts them back |
-| Change an outfit, stop, free up context, remove | Right-click the agent |
-| Move around | Drag the canvas, scroll to zoom, double-click to see everyone |
+| <kbd>N</kbd> | Add an agent |
+| <kbd>/</kbd> | Message the main agent |
+| <kbd>S</kbd> | Sort everyone into a line, with an undo |
+| <kbd>T</kbd> | Pull a thread from the selected agent |
+| <kbd>Esc</kbd> | Close whatever is open |
+| Right-click | Add an agent there, or change the one you clicked |
+| Scroll, drag, double-click | Zoom, move around, see everyone |
 
-Agents name themselves after the first thing you ask. Click the name in a conversation to change it.
+**The light** under a character is its status: white is working or newly finished, amber needs you, red hit an error. **The strip** at its feet is its context, which turns amber at 70% and red at 90%. Full is 700k tokens, or the model's own window if that is smaller.
 
-**Light** under a character is its status: white is working or newly finished, amber needs you, red hit an error, none is resting.
+<br>
 
-**The strip** at its feet is its context. It fills as the conversation grows, turns amber at 70% and red at 90%. Full means 700k tokens, the same point your Claude settings summarize at. Models with a smaller window, such as Codex's 475k, are measured against their own.
+## How it works
 
-## Threads
-
-A thread passes one agent's whole conversation to another.
-
-- **To an empty spot:** a new agent of the same kind starts with an exact copy, instantly and without using your plan.
-- **To an agent already on the canvas:** it is handed the conversation to read. If you have told it what to do once the thread arrives, it does it straight away. This uses your plan like any other message, and a long conversation takes up room in its context. Codex and Claude can pass to each other this way.
-- **From an agent that is still working:** the thread waits, and passes everything on when it finishes.
-
-A thread passes things once. Click it to pass along what's new, or to cut it.
-
-## Notifications
-
-When you are in another app, Windows notifies you when an agent asks something, needs approval, finishes or hits an error, and once for each new version of Claude Code or Codex. Click one to go straight there. To turn them off, right-click the canvas.
-
-## Characters
-
-Each new Claude agent gets an outfit at random, and what the characters do is random too, chosen to suit what the agent is up to. Stroke one with the pointer and see.
-
-To use a character of your own, put a `character.js` in the `.agent-playground` folder in your user folder, with the same three exports as [public/character.js](public/character.js). An `icon.svg`, `icon.ico` and `notify.png` there replace the app's pictures.
-
-## Main agents
-
-A main agent can see and direct everyone, and looks after its own team. It is told when its team finishes and reports back, which uses a little of your Claude plan each time. Right-click it to pause updates. It also pauses itself after 15 updates in a row without a word from you. It can't approve anything for you.
-
-## In a conversation
-
-- **Message box:** the plus attaches any files (or drag them in, or paste). Images are shown to the agent directly; other files are handed over by location. Type `/` for commands.
-- **Commands:** type `/` and they work as they do in the command line: arrows to move, Tab to complete, Enter to run, Esc to close. `/model`, `/effort`, `/usage`, `/context`, `/mcp`, `/permissions`, `/resume`, `/agents`, `/skills`, `/outfit` and `/help` open their own screen where you type. `/resume` brings an earlier conversation back as a new agent beside this one.
-- **Session panel:** how this agent is set up, at a glance. Click a line to change it. **Continue in a terminal** hands the conversation to the real command line for the few things that only work there.
-- **Preview:** pages, images, PDFs, videos and documents the agent makes, a local site such as `localhost:3000`, or a web page. Links in the chat open here; hold Ctrl for your browser. Sites that forbid embedding, claude.ai included, offer to open in your browser instead.
-- Press the down arrow, `Esc`, or click outside to go back to the canvas.
-
-If a new Claude model isn't in the menu, choose **Another model** and type its name, or update Claude Code.
-
-## Privacy
-
-Conversations, layout and dropped-in files are kept in `.agent-playground` in your user folder, not in this one. The page only answers to this computer, and other websites can't connect to it.
-
-## API keys
-
-If you are signed in to a Claude plan, API keys in your environment are left out, so agents don't switch to pay-per-use billing without you noticing. If you aren't, your key is used. To use it anyway, set `PLAYGROUND_USE_API_KEY=1`.
-
-## For developers
-
-`npm run serve` runs it in a browser at `localhost:4317`, without the desktop parts. `npm test` runs the tests. There is no build step for the page.
+```mermaid
+flowchart LR
+  subgraph app [Playground]
+    W[Window<br>canvas and conversations] <--> S[Local server]
+    S --> N[Notifications and tray]
+    P[Previews<br>on a separate port] --> W
+  end
+  S <--> C[Claude Code<br>one per awake agent]
+  S <--> X[Codex<br>one for all agents]
+  C & X <--> F[(Your folders)]
+```
 
 | Folder | What is in it |
 |---|---|
-| `desktop/` | The window, tray icon and notifications (Electron) |
-| `server/` | Talks to the agents: `claude.mjs` (Claude Agent SDK), `codex.mjs` (Codex app server), `main-agent.mjs`, `threads.mjs`, `preview.mjs` (serves agents' files from a separate port) and `store.mjs` |
-| `public/` | The page, in plain JavaScript |
+| [`desktop/`](desktop) | The window, tray icon and notifications |
+| [`server/`](server) | Runs the agents, main agents and threads, and keeps the canvas |
+| [`public/`](public) | The page, with no framework and no build step |
+| [`test/`](test) | Tests, run with `npm test` |
 
-The server only listens on this computer, and refuses any page but its own. The colours follow the Phenomenon theme from the Warp terminal and are at the top of `public/style.css`.
+`npm run serve` runs it in a browser at `localhost:4317`, without the desktop parts. An idle Claude agent takes about 190 MB of memory, and its program is closed after 10 minutes with nothing to do. It picks up where it left off when you message it.
+
+<details>
+<summary><b>Use a character of your own</b></summary>
+<br>
+
+Put a `character.js` in the `.agent-playground` folder in your user folder, with the same three exports as [`public/character.js`](public/character.js). The outfits and animations work with it as they are. An `icon.svg`, `icon.ico` and `notify.png` there replace the app's pictures.
+
+</details>
+
+<br>
+
+## Privacy and billing
+
+- **Conversations stay with you.** They are kept in `.agent-playground` in your user folder. What you send to an agent goes to Anthropic or OpenAI, as it does in their own programs.
+- **Only this computer can connect.** The server refuses other machines and other websites.
+- **What agents make is kept apart.** Previews come from a separate port and can't leave the agent's folder or show hidden files.
+- **You stay on your plan.** If you are signed in to a Claude plan, API keys in your environment are left out, so agents can't switch to pay-per-use billing without you noticing. Without a plan your key is used. To use it anyway, set `PLAYGROUND_USE_API_KEY=1`.
+
+<br>
+
+<div align="center">
+<sub>An independent project, not made, endorsed or supported by Anthropic or OpenAI.<br>Claude and Claude Code are trademarks of Anthropic. Codex is a trademark of OpenAI.</sub>
+</div>
