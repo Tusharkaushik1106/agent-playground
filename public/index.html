@@ -39,19 +39,27 @@
 <div id="picker" role="dialog" aria-label="Add an agent" hidden></div>
 
 <section id="chat" aria-label="Conversation" hidden>
-  <span class="perch"></span>
   <div class="sheet">
+    <nav class="rail" aria-label="Agents">
+      <div class="rail-top">
+        <button class="to-canvas" title="Back to the canvas (Esc)"><svg viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></svg>Canvas</button>
+        <button class="icon fold" aria-label="Hide the list" title="Hide the list (Ctrl+B)"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button>
+      </div>
+      <button class="new"><svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></svg>New agent</button>
+      <div class="agents"></div>
+    </nav>
     <div class="talk">
     <header>
+      <button class="icon fold show" aria-label="Show the list" title="Show the list (Ctrl+B)"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button>
+      <span class="perch"></span>
       <div class="who"><input class="title" aria-label="Agent name" spellcheck="false" maxlength="60"><span class="path"></span></div>
-      <span class="usage" hidden><span class="meter"><i></i></span><span class="tokens"></span></span>
+      <button class="usage" hidden><span class="meter"><i></i></span><span class="tokens"></span></button>
       <button class="icon" data-side="controls" aria-pressed="false" aria-label="Session and commands" title="Session and commands"><svg viewBox="0 0 20 20"><path d="M4 6h7M15 6h1M4 14h1M9 14h7M13 4v4M7 12v4"/></svg></button>
-      <button class="icon" data-side="preview" aria-pressed="false" aria-label="Preview" title="Preview pages and files"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M11.5 4v12"/></svg></button>
-      <button class="icon expand" aria-label="Fill the window" title="Fill the window"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5 5M8.5 16H4v-4.5M4 16l5-5"/></svg></button>
-      <button class="icon minimize" aria-label="Minimize to the canvas" title="Minimize (Esc)"><svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+      <button class="icon" data-side="preview" aria-pressed="false" aria-label="Preview" title="Preview pages and files"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+      <button class="icon minimize" aria-label="Minimize to the canvas" title="Minimize to the canvas (Esc)"><svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
     </header>
     <div class="scroll"><div class="col" role="log"></div></div>
-    <footer></footer>
+    <div class="base"><button class="latest" hidden><svg viewBox="0 0 20 20"><path d="M10 4.500V16M5 11l5 5 5-5"/></svg>Latest</button><footer></footer></div>
     </div>
     <aside class="side" aria-label="Side panel" hidden></aside>
   </div>
