@@ -1,0 +1,57 @@
+{
+  "name": "agent-playground",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A canvas for running Claude Code and Codex agents side by side",
+  "scripts": {
+    "start": "electron .",
+    "serve": "node server/index.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "electron-builder --win"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.4",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "main": "desktop/main.mjs",
+  "build": {
+    "appId": "app.agent-playground",
+    "productName": "Playground",
+    "files": [
+      "desktop/**",
+      "server/**",
+      "public/**",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Playground"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
