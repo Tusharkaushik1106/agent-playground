@@ -191,6 +191,25 @@ svg { display: block; }
 .rope { transform-origin: 50% 0 !important; animation: ropefront .72s steps(1) infinite; } .rope.over { animation-delay: -.36s; }
 .achoo { opacity: 0; animation: achoo 3s ease-out infinite; } .soar { animation: soar 4.4s ease-in-out infinite; }
 .flake { opacity: 0; animation: snow 4s linear infinite; }
+/* Snow days: a snowman goes up piece by piece, stands for a while, then a fresh one is begun */
+.sm { opacity: 0; transform-origin: 50% 100% !important; animation: sm1 12s ease-out infinite; }
+.sm.p2 { animation-name: sm2; } .sm.p3 { animation-name: sm3; } .sm.p4 { animation-name: sm4; } .sm.p5 { animation-name: sm5; } .sm.p6 { animation-name: sm6; }
+.lob { opacity: 0; animation: lob 1.8s linear infinite; } .splat { opacity: 0; transform-origin: 50% 50% !important; animation: splat 1.8s ease-out infinite; }
+.scoop { transform-origin: 0 50% !important; animation: scoop 1.8s ease-in-out infinite; } .spray { opacity: 0; animation: spray 1.8s ease-out infinite; }
+.whoosh { opacity: 0; animation: whoosh 1s linear infinite; } .whoosh.n2 { animation-delay: .35s; } .whoosh.n3 { animation-delay: .7s; }
+.swirl { opacity: 0; animation: swirl 2.6s linear infinite; }
+@keyframes sm1 { 0% { opacity: 0; transform: translateX(-3px) scale(.15) } 3% { opacity: 1 } 13%, 92% { opacity: 1; transform: none } 97%, 100% { opacity: 0; transform: scaleY(.7) } }
+@keyframes sm2 { 0%, 16% { opacity: 0; transform: translateY(-7px) scale(.7) } 18% { opacity: 1 } 23%, 92% { opacity: 1; transform: none } 97%, 100% { opacity: 0 } }
+@keyframes sm3 { 0%, 28% { opacity: 0; transform: translateY(-7px) scale(.7) } 30% { opacity: 1 } 35%, 92% { opacity: 1; transform: none } 97%, 100% { opacity: 0 } }
+@keyframes sm4 { 0%, 41% { opacity: 0 } 43%, 92% { opacity: 1 } 97%, 100% { opacity: 0 } }
+@keyframes sm5 { 0%, 51% { opacity: 0 } 53%, 92% { opacity: 1 } 97%, 100% { opacity: 0 } }
+@keyframes sm6 { 0%, 61% { opacity: 0; transform: translateY(-9px) rotate(-14deg) } 63% { opacity: 1 } 69%, 92% { opacity: 1; transform: none } 97%, 100% { opacity: 0 } }
+@keyframes lob { 0%, 48% { opacity: 0; transform: none } 50% { opacity: 1; transform: none } 62% { transform: translate(7px, -4px) } 76% { opacity: 1; transform: translate(15px, 0) } 77%, 100% { opacity: 0; transform: translate(15px, 0) } }
+@keyframes splat { 0%, 75% { opacity: 0; transform: scale(.4) } 78% { opacity: 1 } 100% { opacity: 0; transform: scale(1.5) } }
+@keyframes scoop { 0%, 100% { transform: rotate(16deg) } 45% { transform: rotate(20deg) translateX(1.4px) } 65% { transform: rotate(-26deg) } }
+@keyframes spray { 0%, 58% { opacity: 0; transform: none } 64% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--dx), 3px) } }
+@keyframes whoosh { 0% { opacity: 0; transform: none } 20% { opacity: .8 } 100% { opacity: 0; transform: translateX(-9px) } }
+@keyframes swirl { 0% { opacity: 0; transform: translate(0, 0) } 20% { opacity: 1 } 50% { transform: translate(1.2px, 2px) } 85% { opacity: 1 } 100% { opacity: 0; transform: translate(-.4px, 4px) } }
 .snot { transform-origin: 0 50% !important; animation: snot 4.2s ease-in-out infinite; } .drowse { animation: hover 4.2s ease-in-out infinite; opacity: .85; }
 .mouth { transform-origin: 50% 0 !important; animation: mouth 2.2s ease-in-out both; }
 @keyframes flick { 0% { opacity: 1 } 62% { opacity: .35 } 66% { opacity: 1 } 72% { opacity: .35 } 78% { opacity: 1 } }
