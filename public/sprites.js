@@ -28,6 +28,10 @@ export const LOOKS = {
   skier: { name: 'Skier', kind: 'Winter', hat: `${r(2.6, 3.4, 18.8, 3.6, INK)}${r(4, 4.1, 16, 2.2, GOLD)}${r(5, 4.5, 3.6, .8, '#fbe3a8')}${r(5, .8, 14, 2.8, '#c9cecb')}`, neck: r(2.4, 14.2, 19.2, 2.9, RED), back: `${line('M-2 8.5V21', STEEL, .7)}${line('M26 8.5V21', STEEL, .7)}` },
   penguin: { name: 'Penguin', kind: 'Winter', body: '#3d413f', legs: GOLD, skin: `${r(5.4, 7, 13.2, 10, CREAM)}${r(10.9, 6, 2.2, 1.4, '#3d413f')}`, face: r(10.5, 11.2, 3, 1.5, GOLD) },
   present: { name: 'Wrapped present', kind: 'Winter', body: '#b5423c', skin: `${r(10.7, 5, 2.6, 12, '#f0d9a6')}${r(3, 12.4, 18, 1.8, '#f0d9a6')}`, hat: `<g class="tip">${r(7, 1.8, 4, 3.2, '#f0d9a6')}${r(8.2, 2.8, 1.6, 1.2, '#b5423c')}${r(13, 1.8, 4, 3.2, '#f0d9a6')}${r(14.2, 2.8, 1.6, 1.2, '#b5423c')}${r(10.8, 2.8, 2.4, 2.4, '#e5c886')}</g>` },
+  polarbear: { name: 'Polar bear', kind: 'Winter', body: '#eef0ee', hat: `${r(3.4, 2.2, 4.4, 3.4, '#eef0ee')}${r(4.6, 3.2, 2, 1.8, '#c9d3d6')}${r(16.2, 2.2, 4.4, 3.4, '#eef0ee')}${r(17.4, 3.2, 2, 1.8, '#c9d3d6')}`, face: `${r(8.8, 10.6, 6.4, 3.8, WHITE)}${r(10.8, 10.6, 2.4, 1.5, INK)}`, neck: `${r(2.4, 14.6, 19.2, 1.9, RED)}<g class="tail">${r(16.4, 14.6, 2.8, 4.4, '#b5342d')}</g>` },
+  yeti: { name: 'Yeti', kind: 'Winter', body: '#cfe0e6', limbs: '#b4cdd6', hat: `${r(3.6, 2.8, 3, 2.8, '#cfe0e6')}${r(7.4, 1.4, 3.4, 4, '#cfe0e6')}${r(11.6, 2.2, 3.2, 3.2, '#cfe0e6')}${r(15.8, 1.6, 3.6, 3.8, '#cfe0e6')}${r(1.6, 1.4, 1.8, 4, CREAM)}${r(20.6, 1.4, 1.8, 4, CREAM)}`, skin: r(4.6, 7, 14.8, 5.6, '#8fb1bf'), face: `${r(8.6, 13.2, 6.8, 1.3, INK)}${r(9.4, 13.2, 1.1, 1.1, WHITE)}${r(13.5, 13.2, 1.1, 1.1, WHITE)}` },
+  boarder: { name: 'Snowboarder', kind: 'Winter', hat: `${r(4, 1.6, 16, 3.2, PLUM)}${r(3.4, 3.8, 17.2, 1.4, '#7d5a8c')}<g class="tip">${r(10.6, -.8, 2.8, 2.6, WHITE)}</g>${r(3, 5.4, 18, 2, INK)}${r(4.4, 5.7, 15.2, 1.3, SKY)}${r(5.4, 5.9, 3.4, .5, WHITE)}`, neck: `${r(2.4, 14, 19.2, 3.1, '#5f8378')}${r(11.5, 14, 1, 3.1, CREAM)}` },
+  frost: { name: 'Ice crown', kind: 'Winter', hat: `${r(4, 3, 16, 2.4, '#bfe0ea')}${r(4.6, .4, 2, 2.8, '#dff1f6')}${r(8, -1.4, 2, 4.6, '#bfe0ea')}${r(11, -3, 2, 6.2, '#dff1f6')}${r(14, -1.4, 2, 4.6, '#bfe0ea')}${r(17.4, .4, 2, 2.8, '#dff1f6')}${r(11.2, 3.4, 1.6, 1.4, WHITE, ' class="bulb"')}`, neck: `${r(2.4, 14.2, 19.2, 2.7, '#e7f1f3')}${[4.4, 9, 13.8, 18.4].map(x => r(x, 15, 1.1, 1.1, SKY)).join('')}` },
   // Everyday
   painter: { name: 'Beret and moustache', kind: 'Everyday', hat: `${r(3.6, 2.6, 17.4, 2.8, '#7d2f3a')}${r(5.6, 1, 12.4, 1.8, '#7d2f3a')}${r(11, -.4, 1.5, 1.6, '#5e222b')}`, face: `${r(8.2, 12.2, 3.2, 1.2, '#3a2a22')}${r(12.6, 12.2, 3.2, 1.2, '#3a2a22')}${r(7.2, 11.4, 1.3, 1.2, '#3a2a22')}${r(15.5, 11.4, 1.3, 1.2, '#3a2a22')}` },
   ballcap: { name: 'Baseball cap', kind: 'Everyday', hat: `${r(4, 1.6, 16, 3.8, '#a5483f')}${r(6, .4, 12, 1.4, '#a5483f')}${r(16, 4.2, 9, 1.5, '#7f342d')}${r(9.6, 2, 4, 2.6, CREAM)}${r(11, 2.7, 1.3, 1.2, '#a5483f')}` },
@@ -87,6 +91,10 @@ const note = (x, y, i) => `<g class="note n${i}">${r(x, y, .8, 3.4, WHITE)}${r(x
 const heart = (x, y, i) => `<path class="heart n${i}" d="M${x} ${y}h1.2v.9h.9v-.9h1.2v.9h.9v1.4h-.9v.9h-.9v.9h-.9v-.9h-.9v-.9h-.9v-1.4h.9z" fill="${PINK}"/>`
 const burst = (x, y, i, c) => `<g class="burst b${i}">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const k = a * Math.PI / 180; return r(x + Math.cos(k) * 3 - .5, y + Math.sin(k) * 3 - .5, 1, 1, a % 90 ? c : WHITE) }).join('')}</g>`
 const thought = inside => `${r(22.4, 3.2, 1.3, 1.3, WHITE)}${r(24, .8, 1.8, 1.8, WHITE)}${r(25, -7.4, 11.4, 6.6, WHITE)}${r(26.4, -8.6, 8.4, 9, WHITE)}${inside}`
+
+// Snow
+const flakes = (xs, y = -8) => xs.map((x, i) => r(x, y, 1.1, 1.1, WHITE, ` class="flake" style="animation-delay:${-i * .8}s"`)).join('')
+const ICE = '#dfe8ea', drift = (x, w) => `${r(x, 19.8, w, 1.3, ICE)}${r(x + 1.6, 19.1, w * .3, .8, WHITE)}${r(x + w * .6, 19.2, w * .26, .7, WHITE)}`
 
 export const ACTS = {
   rest: { eyes: 'open', body: 'breathe', any: true },
@@ -153,6 +161,16 @@ export const ACTS = {
   kite: { eyes: 'up', body: 'lean', arms: 'up', idle: true, front: `<g class="soar">${line('M23.4 8Q27 2 31.6 -5', CREAM, .3)}${r(30, -10, 5, 5, RED, ' style="rotate:45deg"')}${r(32.2, -10.4, .6, 6, CREAM)}${line('M32.5 -4.2q2 1.6 0 3.2t0 3', GOLD, .7)}</g>` },
   chill: { eyes: 'open', body: 'shiver', arms: 'hug', idle: true, any: true, front: [-3, 4, 12, 20, 26].map((x, i) => r(x, -8, 1.1, 1.1, WHITE, ` class="flake" style="animation-delay:${-i * .8}s"`)).join('') },
 
+  // Snow days
+  snowman: { eyes: 'right', body: 'lean', arms: 'place', idle: true, any: true, back: drift(-3, 42), front: `${flakes([-2, 8, 20, 30, 38])}<g class="sm">${r(25.4, 13.6, 10.2, 6.2, WHITE)}${r(26.6, 12.6, 7.8, 7.4, WHITE)}${r(25.4, 18, 10.2, 1.8, ICE)}</g><g class="sm p2">${r(26.6, 8.8, 7.8, 4.6, WHITE)}${r(27.4, 8, 6.2, 5.6, WHITE)}${r(26.6, 12, 7.8, 1.2, ICE)}</g><g class="sm p3">${r(27.4, 3.4, 6.2, 5, WHITE)}${r(28.2, 2.8, 4.6, 5.8, WHITE)}</g><g class="sm p4">${line('M26.8 10.4l-3-2M34.2 10.4l3-2', WOOD, .8)}${r(26.9, 8, 7.2, 1.3, RED)}${r(32, 8.6, 1.5, 3.4, '#b5342d')}</g><g class="sm p5">${r(28.8, 4.8, 1, 1, INK)}${r(31.4, 4.8, 1, 1, INK)}${r(30, 6, 3.2, 1, '#e0832f')}${r(30.1, 10.4, .9, .9, INK)}${r(30.1, 14.2, .9, .9, INK)}</g><g class="sm p6">${r(26.4, 2.2, 8.2, 1.1, INK)}${r(27.8, -1.8, 5.4, 4.2, INK)}${r(27.8, 1.1, 5.4, 1, RED)}</g>` },
+  snowball: { eyes: 'right', body: 'bob', arms: 'swing', idle: true, back: drift(-3, 28), front: `<g class="lob">${r(23, 7.4, 2.6, 2.6, WHITE)}${r(23, 9.2, 2.6, .8, ICE)}</g><g class="splat">${[0, 60, 120, 180, 240, 300].map(a => { const k = a * Math.PI / 180; return r(39.4 + Math.cos(k) * 2.4, 8.4 + Math.sin(k) * 2.4, 1.1, 1.1, WHITE) }).join('')}${r(38.6, 7.6, 2.4, 2.4, WHITE)}</g>${r(-2.4, 17.2, 2.6, 2.6, WHITE)}${r(-4.6, 17.6, 2.4, 2.2, ICE)}${r(-3.4, 15.4, 2.4, 2.2, WHITE)}` },
+  sled: { eyes: 'joy', body: 'glide', arms: 'up', legs: 'glide', idle: true, front: `<g class="ride">${r(.4, 17.6, 23.2, 1.6, RED)}${r(23, 16, 1.6, 2.4, RED)}${r(3.4, 19, 1.3, 1.6, WOOD)}${r(18.6, 19, 1.3, 1.6, WOOD)}${r(-.4, 20.4, 25.4, .9, STEEL)}</g><g class="whoosh">${r(-5, 19, 2.4, 1, WHITE)}</g><g class="whoosh n2">${r(-4, 17.2, 1.6, .9, WHITE)}</g><g class="whoosh n3">${r(-6, 20.4, 2, .9, ICE)}</g>${flakes([2, 12, 22])}`, back: r(-8, 21.2, 40, .9, ICE) },
+  iceskate: { eyes: 'shut', body: 'glide', arms: 'namaste', legs: 'glide', idle: true, front: `<g class="ride">${r(4, 20, 5, .8, STEEL)}${r(14.6, 20, 5, .8, STEEL)}</g>${flakes([0, 10, 21])}`, back: `${r(-8, 20.8, 40, 1.3, SKY)}${r(-3, 21.1, 9, .4, WHITE)}${r(16, 21.4, 7, .4, WHITE)}` },
+  shovel: { eyes: 'right', body: 'nod', arms: 'stir', idle: true, back: drift(-3, 24), front: `${r(26, 16.6, 10, 3.4, WHITE)}${r(28, 14.8, 6.4, 2.4, WHITE)}${r(26, 18.8, 10, 1.2, ICE)}<g class="scoop">${r(17, 13, 9, 1, WOOD)}${r(25.4, 11.6, 4.4, 3.8, STEEL)}${r(26, 10.8, 3.4, 1.4, WHITE)}</g>${[[3, 0], [6, 1], [9, 2]].map(([dx, i]) => r(28 + i * 1.6, 5 + i, 1.1, 1.1, WHITE, ` class="spray" style="--dx:${dx}px"`)).join('')}` },
+  tongue: { eyes: 'up', body: 'breathe', arms: 'raise', idle: true, front: `${r(10.4, 12, 3.2, 1.2, '#5a2a1e')}${r(10.9, 12.8, 2.2, 1.7, PINK)}${flakes([-4, 3, 11.4, 19, 26], -10)}` },
+  globe: { eyes: 'down', body: 'breathe', arms: 'hold', idle: true, front: `${r(6.6, 17.4, 10.8, 2.2, '#7d2f3a')}${r(7, 11.8, 10, 5.8, 'rgb(191 224 234 / .5)')}${r(8.2, 10.8, 7.6, 7, 'rgb(191 224 234 / .35)')}${r(7.4, 16.4, 9.2, 1.2, WHITE)}${r(11.6, 15.4, .8, 1.4, WOOD)}${r(10.2, 14.2, 3.6, 1.4, '#4f7d68')}${r(10.8, 13, 2.4, 1.3, '#5f9079')}${[8.2, 10, 13.4, 15].map((x, i) => r(x, 11.8, .7, .7, WHITE, ` class="swirl" style="animation-delay:${-i * .65}s"`)).join('')}` },
+  igloo: { eyes: 'shut', body: 'slumber', legs: 'sit', back: `${r(-5, 6, 34, 14.4, ICE)}${r(-2.6, 1.4, 29.2, 5, ICE)}${r(2, -2, 20, 3.8, ICE)}${[1.4, 6, 10.8, 15.6].map(y => r(y < 6 ? -2.6 : -5, y, y < 6 ? 29.2 : 34, .5, '#b9cace')).join('')}${[[7, -2, 3.4], [16, -2, 3.4], [2, 1.6, 4.4], [21, 1.6, 4.4], [-1.4, 6, 4.8], [25, 6, 4.8], [-3, 10.8, 4.8], [26.6, 10.8, 4.8], [-1.4, 15.6, 4.8], [25, 15.6, 4.8]].map(([x, y, h]) => r(x, y, .5, h, '#b9cace')).join('')}${r(1, 3.6, 22, 16.8, '#26302f')}${drift(-8, 40)}`, front: flakes([-7, 6, 18, 31], -10) },
+
   // Left alone long enough
   nap: { eyes: 'shut', body: 'slumber', legs: 'sit', any: true, front: `<g class="snot">${r(14, 9.8, 4.4, 4, 'rgb(143 183 199 / .55)')}${r(14.6, 9.2, 3.2, 5.2, 'rgb(143 183 199 / .55)')}${r(15, 10, 1, 1, WHITE)}</g>` },
   dream: { eyes: 'shut', body: 'slumber', legs: 'sit', any: true, front: `<g class="drowse">${thought(`<g class="slide k1">${r(28.2, -6.6, 5, 4.6, '#c98a3c')}${r(29.2, -5.6, 1, 1, '#5a3d29')}${r(31.4, -4, 1, 1, '#5a3d29')}${r(31, -6, .9, .9, '#5a3d29')}</g><g class="slide k2">${r(28.8, -4, 4, 2.6, CREAM)}${r(28.4, -6, 4.8, 2.2, PINK)}</g><g class="slide k3">${r(27.6, -3, 6.4, 1.2, STEEL)}${r(29, -5.4, 3.6, 2.4, GOLD)}</g>`)}</g>` },
@@ -172,9 +190,9 @@ export const ACTS = {
 
 /** Which acts suit what an agent is doing. */
 const SETS = {
-  think: ['bulb', 'wonder', 'cogs', 'stir'], read: ['book', 'lens', 'scope', 'chart'], make: ['typist', 'paint', 'blocks', 'sew'],
-  run: ['forge', 'crank', 'cook', 'pump'], lead: ['conduct', 'announce'], wait: ['sign', 'bell', 'flag'],
-  cheer: ['fireworks', 'trophy', 'backflip', 'popper'], oops: ['storm', 'dizzy'], rest: ['rest'], smile: ['smile'], sleep: ['nap', 'dream'],
+  think: ['bulb', 'wonder', 'cogs', 'stir', 'globe'], read: ['book', 'lens', 'scope', 'chart'], make: ['typist', 'paint', 'blocks', 'sew', 'snowman'],
+  run: ['forge', 'crank', 'cook', 'pump', 'shovel'], lead: ['conduct', 'announce'], wait: ['sign', 'bell', 'flag'],
+  cheer: ['fireworks', 'trophy', 'backflip', 'popper'], oops: ['storm', 'dizzy'], rest: ['rest'], smile: ['smile'], sleep: ['nap', 'dream', 'igloo'],
   idle: Object.keys(ACTS).filter(k => ACTS[k].idle), greet: ['hello', 'bow', 'peek'],
 }
 

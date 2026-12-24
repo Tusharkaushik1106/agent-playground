@@ -75,7 +75,11 @@ Windows notifies you when an agent asks something, needs approval, finishes or f
 
 <img src="docs/wardrobe.webp" alt="The wardrobe, showing a pirate, a ninja, a knight and others" width="62%">
 
-50 outfits, given out at random so agents are easy to tell apart. They read, type, forge and paint while they work, and fish, juggle or strum when they have nothing to do.
+More than 50 outfits, given out at random so agents are easy to tell apart. They read, type, forge and paint while they work, and fish, juggle or strum when they have nothing to do.
+
+<img src="docs/snow.webp" alt="Characters in the snow: building a snowman, throwing snowballs, shovelling, sledding, skating and asleep in an igloo" width="100%">
+
+On snow days they build snowmen, throw snowballs, sled, skate, shovel and sleep in igloos.
 
 <br>
 
