@@ -398,12 +398,12 @@ body.chatting #dock, body.chatting #tools { opacity: 0; pointer-events: none; }
 .folders p { padding: 14px; font-size: 14px; color: var(--soft); }
 
 /* Conversation: a sheet that grows out of its character, which sits on the top edge */
-#chat { position: fixed; inset: 0; z-index: 10; --side: 316px; --rail: 264px; --room: #1f1f1e; --well: #181817; --lift: #2a2a28; --ink: #e9e7e1; --quiet: #a3a19a; --faint: #7d7b75; --soft: var(--quiet); --text: var(--ink); color: var(--ink); letter-spacing: 0; }
-.sheet { position: absolute; inset: 0; display: flex; overflow: hidden; background: var(--room); }
+#chat { position: fixed; inset: 0; z-index: 10; --side: 316px; --rail: 264px; --well: #141514; --lift: #232523; --ink: #e9e7e1; --quiet: #a3a19a; --faint: #7d7b75; --soft: var(--quiet); --text: var(--ink); color: var(--ink); letter-spacing: 0; }
+.sheet { position: absolute; inset: 0; display: flex; overflow: hidden; background: var(--dusk), var(--page); }
 .talk { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
 /* Your agents, down the left */
-.rail { width: var(--rail); flex: none; display: flex; flex-direction: column; background: var(--well); padding: 10px 8px 0; font-size: 14px; }
+.rail { width: var(--rail); flex: none; display: flex; flex-direction: column; background: rgb(0 0 0 / .18); border-right: 1px solid rgb(250 249 246 / .05); padding: 10px 8px 0; font-size: 14px; }
 .narrow .rail { display: none; }
 .rail-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .to-canvas, .new { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 12px 0 8px; border-radius: 9px; color: var(--quiet); transition: background .12s, color .12s; }
@@ -434,20 +434,19 @@ body.chatting #dock, body.chatting #tools { opacity: 0; pointer-events: none; }
 #chat .usage { padding: 6px 10px; border-radius: 8px; font-size: 12.5px; color: var(--faint); }
 #chat .usage:hover { background: var(--hover); color: var(--quiet); }
 
-.scroll { flex: 1; overflow-y: auto; scrollbar-gutter: stable both-edges; }
+.scroll { flex: 1; overflow-y: auto; scrollbar-gutter: stable both-edges; mask-image: linear-gradient(#000 calc(100% - 36px), transparent); }
 .col { width: min(736px, 100% - 40px); margin: 0 auto; padding: 24px 0 56px; }
 .base { position: relative; flex: none; }
-.base::before { content: ""; position: absolute; left: 0; right: 12px; bottom: 100%; height: 36px; background: linear-gradient(transparent, var(--room)); pointer-events: none; }
 #chat footer { width: min(768px, 100% - 28px); margin: 0 auto; padding: 0 0 18px; }
-.latest { position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 11px; border-radius: 11px; font-size: 13px; background: #333330; box-shadow: 0 0 0 1px rgb(250 249 246 / .09), 0 8px 24px -8px rgb(0 0 0 / .6); }
-.latest:hover { background: #3c3c38; }
+.latest { position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 11px; border-radius: 11px; font-size: 13px; background: #2c2e2c; box-shadow: 0 0 0 1px rgb(250 249 246 / .09), 0 8px 24px -8px rgb(0 0 0 / .6); }
+.latest:hover { background: #373937; }
 .latest svg { width: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Before the first message, the box waits in the middle of the room */
 .fresh .talk { justify-content: center; }
 .fresh .talk > header { position: absolute; top: 0; left: var(--rail); right: 0; }
 .fresh.narrow .talk > header { left: 0; } .fresh.wide .talk > header { right: var(--side); }
-.fresh .scroll { flex: none; overflow: visible; } .fresh .col { padding: 0 0 30px; } .fresh .base::before { display: none; }
+.fresh .scroll { flex: none; overflow: visible; } .fresh .col { padding: 0 0 30px; } .fresh .scroll { mask-image: none; }
 .fresh .base { padding-bottom: 7vh; }
 .hello { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .hello .mini { width: 46px; }
