@@ -3,19 +3,17 @@ import { state, call, act, canvas } from './app.js'
 import { portrait, mood, direct, redraw, show } from './sprites.js'
 import { Side, effortName } from './side.js'
 import { Screens } from './screens.js'
+import { Rail } from './rail.js'
+import { Flow, draw, copier } from './prose.js'
 import { $, el, markdown, play, release, toast, openMenu, calm, usage } from './ui.js'
 
 const DOWN = '<svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg>'
 const SEND = '<svg viewBox="0 0 20 20"><path d="M10 16V4.5M5 9.5l5-5 5 5"/></svg>'
 const STOP = '<svg viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/></svg>'
-const COPY = '<svg viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 4.5H6A1.5 1.5 0 0 0 4.5 6v7"/></svg>'
-const EXPAND = '<svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5 5M8.5 16H4v-4.5M4 16l5-5"/></svg>'
-const SHRINK = '<svg viewBox="0 0 20 20"><path d="M16 8.5h-4.5V4M11.5 8.5l5-5M4 11.5h4.5V16M8.5 11.5l-5 5"/></svg>'
 const CHEVRON = '<svg viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>'
 const MADE = /\.(html?|svg|pdf|png|jpe?g|gif|webp|mp4|webm|md)$/i
 const PAGE = '<svg viewBox="0 0 20 20"><path d="M11.5 3H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6.5zM11.5 3v3.5H15"/></svg>'
 const PLUS = '<svg viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></svg>'
-const CHECK = '<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>'
 
 const MODES = {
   claude: [
@@ -49,10 +47,7 @@ export class Chat {
 
   constructor() {
     $('.minimize', this.root).onclick = () => this.minimize()
-    $('.expand', this.root).onclick = () => this.expand()
-    this.root.classList.toggle('full', !!localStorage.getItem('full'))
-    this.labelExpand()
-    this.root.onpointerdown = e => { if (e.target === this.root) this.minimize() } // clicking the canvas behind
+    this.rail = new Rail(this)
     this.side = new Side(this)
     this.screens = new Screens()
     for (const b of this.root.querySelectorAll('[data-side]')) b.onclick = () => this.side.toggle(b.dataset.side)
@@ -67,8 +62,18 @@ export class Chat {
     this.takeDrops()
     this.title.onkeydown = e => { if (e.key === 'Enter') this.title.blur(); if (e.key === 'Escape') { e.stopPropagation(); this.title.value = this.agent?.name; this.title.blur() } }
     this.title.onblur = () => { if (this.agent && this.title.value.trim() && this.title.value !== this.agent.name) act('rename', { id: this.id, name: this.title.value }) }
-    this.scroller.onscroll = () => { this.stuck = this.scroller.scrollHeight - this.scroller.scrollTop - this.scroller.clientHeight < 60 }
-    this.now = el('div', { class: 'now' })
+    this.latest = $('.latest', this.root)
+    this.latest.onclick = () => { this.stuck = true; this.glide() }
+    // Reading back lets go of the newest words; coming down again takes hold of them.
+    this.scroller.onscroll = () => {
+      const { scrollTop: at, scrollHeight, clientHeight } = this.scroller, left = scrollHeight - at - clientHeight
+      if (at < this.was - 1 && left > 40) this.stuck = false
+      else if (left < 40) this.stuck = true
+      this.was = at
+      this.latest.hidden = this.stuck || left < 160
+    }
+    this.now = el('div', { class: 'now' }, el('span', { class: 'mini' }), el('span', { class: 'doing' }), el('span', { class: 'time' }))
+    setInterval(() => this.clock(), 1000)
   }
 
   get agent() { return state.agents.get(this.id) }
@@ -76,7 +81,7 @@ export class Chat {
   // ── Opening and minimizing ─────────────────────────────────────────────
 
   /** The parts that must never be seen stretched, so they fade while the empty sheet does the moving. */
-  get words() { return [$('header', this.root), this.scroller, this.foot, ...(this.side.tab ? [this.side.root] : [])] }
+  get words() { return [this.rail.root, $('.talk', this.root), ...(this.side.tab ? [this.side.root] : [])] }
 
   async open(id, from) {
     if (this.leaving === id) return this.turnBack()
@@ -93,7 +98,7 @@ export class Chat {
     this.grow() // sizes can only be measured once it is on screen
     this.toEnd()
     if (swap) {
-      this.words.forEach(w => play(w, [{ opacity: 0 }, { opacity: 1 }], { duration: 170 }))
+      play(this.scroller, [{ opacity: 0 }, { opacity: 1 }], { duration: 110, easing: 'ease-out' })
       this.moving = false
       return this.field?.focus()
     }
@@ -103,10 +108,10 @@ export class Chat {
     const node = canvas.nodes.get(id)?.node
     if (node) node.style.opacity = 0
     await Promise.all([
-      play(this.sheet, [{ transform: this.toward(from), opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: SURFACE, track }),
-      ...this.words.map((w, i) => play(w, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 260, delay: 200 + i * 40, easing: 'cubic-bezier(.2,0,0,1)', track })),
+      play(this.sheet, [{ transform: this.toward(from), opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: SURFACE, track }),
+      ...this.words.map(w => play(w, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 150, easing: 'ease-out', track })),
       ...this.recede([1, 0], { duration: 300, easing: 'ease-out', track }),
-      this.fly(from, this.perch.getBoundingClientRect(), { duration: 460, lift: 34, easing: SURFACE, track }),
+      this.fly(from, this.perch.getBoundingClientRect(), { duration: 340, lift: 24, easing: SURFACE, track }),
     ])
     if (node) node.style.opacity = ''
     const back = this.turned
@@ -134,9 +139,9 @@ export class Chat {
       canvas.gather(seen)
       await Promise.all([
         ...this.words.map(w => play(w, [{ opacity: 1 }, { opacity: 0 }], { duration: 100, easing: 'ease-out', track })),
-        play(this.sheet, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .55 }, { transform: this.toward(land), opacity: 0 }], { duration: 400, easing: FOLD, track }),
-        ...this.recede([0, 1], { duration: 340, delay: 60, easing: 'ease-out', track }),
-        this.fly($('.sprite', this.perch).getBoundingClientRect(), land, { duration: 460, lift: 46, easing: 'linear', fall: true, track }),
+        play(this.sheet, [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .55 }, { transform: this.toward(land), opacity: 0 }], { duration: 320, easing: FOLD, track }),
+        ...this.recede([0, 1], { duration: 260, delay: 60, easing: 'ease-out', track }),
+        this.fly($('.sprite', this.perch).getBoundingClientRect(), land, { duration: 380, lift: 30, easing: 'linear', fall: true, track }),
       ])
       node.style.opacity = ''
       this.leaving = null
@@ -187,31 +192,13 @@ export class Chat {
     for (const a of this.track) if (a.playState !== 'idle') a.reverse()
   }
 
-  /** Change the sheet's shape. The new shape is revealed from the old one's edges instead of being stretched. */
+  /** Open or close the side panel. The conversation simply makes room for it. */
   reshape(change) {
-    if (this.root.hidden || this.moving) return change()
-    const was = this.sheet.getBoundingClientRect(), stood = $('.sprite', this.perch).getBoundingClientRect()
     change()
-    const now = this.sheet.getBoundingClientRect(), stands = $('.sprite', this.perch).getBoundingClientRect()
-    const grew = now.width * now.height > was.width * was.height
-    if (grew) play(this.sheet, [{ clipPath: `inset(${Math.max(0, was.top - now.top)}px ${Math.max(0, now.right - was.right)}px ${Math.max(0, now.bottom - was.bottom)}px ${Math.max(0, was.left - now.left)}px round 26px)` }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 340, easing: SURFACE })
-    else play(this.sheet, [{ opacity: .4, scale: 1.03 }, { opacity: 1, scale: 1 }], { duration: 260, easing: SURFACE })
-    this.words.forEach(w => play(w, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 60 }))
-    play(this.perch, [{ transform: `translate(${stood.left - stands.left}px, ${stood.bottom - stands.bottom}px) scale(${stood.width / stands.width})`, transformOrigin: '0 100%' }, { transform: 'none', transformOrigin: '0 100%' }], { duration: 340, easing: SURFACE })
+    if (this.root.hidden || this.moving) return
+    if (!this.side.root.hidden) play(this.side.root, [{ opacity: 0, translate: '16px 0' }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: SURFACE })
     this.grow()
     this.follow()
-  }
-
-  expand(on = !this.root.classList.contains('full')) {
-    localStorage.setItem('full', on ? '1' : '')
-    this.reshape(() => { this.root.classList.toggle('full', on); this.labelExpand() })
-  }
-
-  labelExpand() {
-    const on = this.root.classList.contains('full'), b = $('.expand', this.root)
-    b.title = on ? 'Back to a sheet' : 'Fill the window'
-    b.setAttribute('aria-label', b.title)
-    b.innerHTML = on ? SHRINK : EXPAND
   }
 
   /** Carry a copy of the character between two places on screen, in a hop. */
@@ -245,9 +232,10 @@ export class Chat {
     if (!this.agent) return this.removed(this.id)
     try { this.fill((await call('open', { id: this.id })).items) } catch {}
   }
-  removed(id) { if (id === this.id) { this.root.hidden = true; this.id = null } }
+  removed(id) { if (id === this.id) this.leave(); else this.rail.draw() }
 
   update(a) {
+    this.rail.draw()
     if (a.id !== this.id) {
       const row = this.links?.get(a.id)
       if (row) row.dataset.status = { working: 'working', waiting: 'working' }[a.status] || a.status
@@ -263,6 +251,7 @@ export class Chat {
     if (id !== this.id) return
     const known = this.items.has(item.id)
     this.items.set(item.id, item)
+    if (this.root.classList.contains('fresh')) this.begin()
     const old = this.rows.get(item.id)
     const row = this.render(item, old)
     if (!row) return
@@ -271,11 +260,23 @@ export class Chat {
       const added = this.place(item, row)
       if (!known && item.type !== 'text' && added) play(added, [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: 'ease-out' })
     }
+    if (item.type !== 'text') this.now.hidden = false
     if (item.type === 'tool' && !item.agent) this.sumUp(row.closest('.steps'))
     this.rows.set(item.id, row)
     if (item.type === 'user' && !item.from) this.stuck = true
     this.follow()
   }
+
+  /** The first message: the greeting goes and the message box settles at the bottom. */
+  begin() {
+    const base = this.foot.parentNode, from = base.getBoundingClientRect().top
+    $('.hello', this.col)?.remove()
+    this.root.classList.remove('fresh')
+    if (this.field) this.field.placeholder = this.asks()
+    play(base, [{ translate: `0 ${from - base.getBoundingClientRect().top}px` }, { translate: '0 0' }], { duration: 300, easing: SURFACE })
+  }
+
+  asks() { const a = this.agent; return a.main ? 'Ask about the canvas, or hand out work' : `${this.items.size ? 'Reply to' : 'Message'} ${a.kind === 'codex' ? 'Codex' : 'Claude'}` }
 
   /** Put a new row in the conversation. Consecutive steps and helpers share one group. Returns what was added. */
   place(item, row) {
@@ -318,23 +319,42 @@ export class Chat {
     const item = id === this.id && this.items.get(itemId)
     if (!item) return
     item.text += text
-    // Redraw at most once a frame, however fast the words arrive.
-    this.dirty ||= new Set()
-    this.dirty.add(itemId)
-    if (this.painting) return
-    this.painting = setTimeout(() => {
-      this.painting = null
-      for (const i of this.dirty) this.render(this.items.get(i), this.rows.get(i))
-      this.dirty.clear()
-      this.follow()
-    }, 40)
+    const row = this.rows.get(itemId)
+    if (row) this.stream(row, item.text)
+    // While words are arriving they say enough; the working line returns if they pause.
+    this.now.hidden = true
+    clearTimeout(this.pause)
+    this.pause = setTimeout(() => { this.now.hidden = false; this.glide() }, 1200)
+  }
+
+  /** Let a reply flow in. The view follows it smoothly for as long as you haven't scrolled away. */
+  stream(row, text, done) {
+    row.hidden = !text.trim()
+    row.flow ||= new Flow($('.md', row), () => this.glide())
+    row.flow.set(text, done)
   }
 
   follow() { if (this.stuck) this.toEnd() }
-  toEnd() { this.scroller.scrollTop = this.scroller.scrollHeight; this.stuck = true }
+  toEnd() { this.scroller.scrollTop = this.scroller.scrollHeight; this.stuck = true; this.latest.hidden = true }
+
+  /** Move to the newest words over a few frames, so lines slide up instead of jumping. */
+  glide() {
+    if (!this.stuck || this.gliding) return
+    if (calm()) return this.toEnd()
+    const step = () => {
+      const s = this.scroller, left = s.scrollHeight - s.clientHeight - s.scrollTop
+      this.gliding = null
+      if (!this.stuck || left < 1) return
+      s.scrollTop += Math.max(1, left * .22)
+      this.gliding = requestAnimationFrame(step)
+    }
+    this.gliding = requestAnimationFrame(step)
+  }
 
   fill(items) {
+    for (const row of this.rows.values()) row.flow?.stop()
     this.rows.clear(); this.items.clear(); this.links = new Map()
+    this.root.classList.toggle('fresh', !items.length)
     this.col.replaceChildren()
     for (const it of items) {
       this.items.set(it.id, it)
@@ -343,7 +363,8 @@ export class Chat {
     }
     this.col.querySelectorAll('.steps').forEach(g => this.sumUp(g))
     this.wear()
-    this.head(); this.footer(); this.working(); this.toEnd()
+    this.head(); this.footer(); this.working(); this.toEnd(); this.rail.draw()
+    if (!items.length) this.col.append(el('div', { class: 'hello' }, el('span', { class: 'mini', html: portrait(this.agent) }), el('h2', {}, this.agent.main ? 'What should the team work on?' : 'What are we working on?')))
     this.side.switched()
     if (!this.agent.sub) this.side.getCommands().catch(() => {}) // so the list is ready by the time you type a slash
     this.screens.close(true)
@@ -371,9 +392,27 @@ export class Chat {
 
   working() {
     const a = this.agent
-    if (a.status !== 'working') return this.now.remove()
-    this.now.textContent = a.activity || 'Thinking'
+    if (a.status !== 'working') { this.started?.delete(a.id); return this.now.remove() }
+    const mini = $('.mini', this.now), key = a.id + a.look
+    if (mini.dataset.key !== key) { mini.dataset.key = key; mini.innerHTML = portrait(a); redraw(mini) }
+    direct(mini, mood(a), { codex: a.kind === 'codex' })
+    $('.doing', this.now).textContent = a.activity || 'Thinking'
+    this.clock()
     if (this.now.parentNode !== this.col) { this.col.append(this.now); this.follow() }
+  }
+
+  /** How long it has been at it, once that is worth knowing. */
+  clock() {
+    if (this.now.parentNode !== this.col) return
+    const last = [...this.items.values()].findLast(i => i.type === 'user')
+    const s = Math.floor((Date.now() - (last?.at || this.since(this.id))) / 1000)
+    $('.time', this.now).textContent = s < 5 ? '' : s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`
+  }
+  /** When this agent was first seen working, for conversations whose messages carry no time. */
+  since(id) {
+    this.started ||= new Map()
+    if (!this.started.has(id)) this.started.set(id, Date.now())
+    return this.started.get(id)
   }
 
   // ── Transcript ─────────────────────────────────────────────────────────
@@ -386,18 +425,13 @@ export class Chat {
         bubble.onclick = () => bubble.classList.add('all')
         return el('div', { class: 'item user' }, it.from && el('div', { class: 'from' }, `From ${it.from}`),
           it.images?.length > 0 && el('div', { class: 'pics' }, it.images.map(src => el('img', { src, alt: 'Attached image' }))),
-          it.files?.length > 0 && el('div', { class: 'pics' }, it.files.map(f => fileChip(f))), it.text && bubble)
+          it.files?.length > 0 && el('div', { class: 'pics' }, it.files.map(f => fileChip(f))), it.text && bubble, it.text && el('div', { class: 'acts' }, copier(() => it.text, 'Copy message')))
       }
       case 'text': {
-        const row = old || el('div', { class: 'item md' })
+        const row = old || el('div', { class: 'item reply', hidden: !it.text.trim() }, el('div', { class: 'md' }), el('div', { class: 'acts' }, copier(() => this.items.get(it.id)?.text || '', 'Copy reply')))
         row.classList.toggle('output', !!it.lines)
-        row.hidden = !it.text.trim()
-        row.innerHTML = markdown(it.text, it.lines)
-        for (const pre of row.querySelectorAll('pre')) {
-          const b = el('button', { class: 'icon', 'aria-label': 'Copy code', title: 'Copy', html: COPY })
-          b.onclick = async () => { await navigator.clipboard.writeText($('code', pre)?.textContent || ''); b.innerHTML = CHECK; setTimeout(() => (b.innerHTML = COPY), 1400) }
-          pre.append(b)
-        }
+        if (row.flow) this.stream(row, it.text, true) // finish the way it began
+        else { row.hidden = !it.text.trim(); draw($('.md', row), it.text, it.lines) }
         return row
       }
       case 'notice': return el('div', { class: `item notice ${it.tone || ''}` }, it.text)
@@ -513,7 +547,7 @@ export class Chat {
     }
     const draft = this.drafts.get(a.id)
     this.pics = draft?.pics || []
-    this.field = el('textarea', { rows: 1, 'aria-label': 'Message', placeholder: a.main ? 'Ask about the canvas, or hand out work' : `Message ${a.kind === 'codex' ? 'Codex' : 'Claude'}` })
+    this.field = el('textarea', { rows: 1, 'aria-label': 'Message', placeholder: this.asks() })
     this.field.value = draft?.text || ''
     this.field.oninput = () => { this.grow(); this.offer() }
     this.field.onkeydown = e => { if (this.suggestKey(e)) return e.preventDefault(); if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.send() } }
@@ -549,9 +583,9 @@ export class Chat {
     this.row.replaceChildren(...[
       el('button', { class: 'key attach', 'aria-label': 'Attach files', title: 'Attach files', html: PLUS, onclick: () => this.pick() }),
       drop(this.modeOf(a)[1], at => this.modeMenu(at)),
-      drop(model?.name.replace(/ \(recommended\)$/, ' model') || 'Default model', at => this.side.modelMenu(at)),
-      (model?.efforts || []).length > 0 && drop(a.effort ? `${effortName(a.effort)} effort` : 'Default effort', at => this.side.effortMenu(at)),
       el('span', { class: 'space' }),
+      drop(model?.name.replace(/ \(recommended\)$/, ' model') || 'Default model', at => this.side.modelMenu(at)),
+      (model?.efforts || []).length > 0 && drop(a.effort ? effortName(a.effort) : 'Default effort', at => this.side.effortMenu(at)),
       busy && el('button', { class: 'key stop', 'aria-label': 'Stop', title: 'Stop', html: STOP, onclick: () => act('stop', { id: a.id }) }),
       el('button', { class: 'key go-key', 'aria-label': 'Send', title: 'Send', html: SEND, onclick: () => this.send() }),
     ].filter(Boolean))
@@ -631,7 +665,7 @@ export class Chat {
     if (!this.field) return
     this.box.classList.toggle('blank', !this.field.value.trim() && !this.pics.length)
     this.field.style.height = 'auto'
-    this.field.style.height = Math.min(this.field.scrollHeight, 240) + 'px'
+    this.field.style.height = Math.min(this.field.scrollHeight, 320) + 'px'
     this.follow()
   }
 

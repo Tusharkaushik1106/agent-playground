@@ -4,6 +4,7 @@ import { Chat } from './chat.js'
 import { Picker } from './picker.js'
 import { sprite, portrait, anyLook, direct, show } from './sprites.js'
 import { Wardrobe } from './wardrobe.js'
+import { COLOR } from './character.js'
 import { $, toast, openMenu, closeMenu, plain } from './ui.js'
 
 export const state = { agents: new Map(), models: {}, active: null, said: {} }
@@ -131,6 +132,7 @@ export const canvas = new Canvas()
 export const chat = new Chat()
 export const picker = new Picker()
 export const wardrobe = new Wardrobe()
+document.documentElement.style.setProperty('--me', COLOR) // buttons that send take the colour of your character
 
 $('#empty .art').innerHTML = sprite('claude', anyLook())
 const greetEmpty = () => { if (!$('#empty').hidden) direct($('#empty'), Math.random() < .5 ? 'greet' : 'idle', { again: true }) }
@@ -146,6 +148,7 @@ addEventListener('keydown', e => {
     if (chat.closeSuggest() || chat.screens.close() || canvas.threads.letGo() || wardrobe.close() || picker.close() || canvas.stopNaming()) return
     if (chat.id) return chat.minimize()
     document.activeElement?.blur()
+  } else if (chat.id && e.ctrlKey && e.key.toLowerCase() === 'b') { e.preventDefault(); chat.rail.fold()
   } else if (!typing && !chat.id && !e.ctrlKey && !e.metaKey && !e.altKey) {
     if (e.key === 'n' || e.key === '+') { e.preventDefault(); picker.open() }
     else if (e.key === '/') { e.preventDefault(); tell.focus() }
