@@ -11,12 +11,13 @@
 
 ![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-E0AD62?style=flat-square)
 ![Works with Codex](https://img.shields.io/badge/works%20with-Codex-E0AD62?style=flat-square)
+![Release](https://img.shields.io/github/v/release/Tusharkaushik1106/agent-playground?style=flat-square&color=799C92)
 ![Last commit](https://img.shields.io/github/last-commit/Tusharkaushik1106/agent-playground?style=flat-square&color=799C92)
 ![Stars](https://img.shields.io/github/stars/Tusharkaushik1106/agent-playground?style=flat-square&color=799C92)
 
 **A desktop app where every coding agent is a small character you can see, talk to and direct.**
 
-[Install](#install) · [What you can do](#what-you-can-do) · [Shortcuts](#shortcuts) · [How it works](#how-it-works) · [Privacy](#privacy-and-billing)
+[Download](https://github.com/Tusharkaushik1106/agent-playground/releases/latest) · [Install](#install) · [What you can do](#what-you-can-do) · [Shortcuts](#shortcuts) · [How it works](#how-it-works) · [Privacy](#privacy-and-billing)
 
 </div>
 
@@ -78,7 +79,19 @@ Windows notifies you when an agent asks something, needs approval, finishes or f
 
 ## Install
 
-**You need** Windows, [Node.js](https://nodejs.org) 22 or newer, and [Claude Code](https://code.claude.com/docs) or [Codex](https://github.com/openai/codex) installed and signed in.
+**You need** Windows, and [Claude Code](https://code.claude.com/docs) or [Codex](https://github.com/openai/codex) installed and signed in.
+
+1. Download **[Playground-Setup.exe](https://github.com/Tusharkaushik1106/agent-playground/releases/latest)** from the latest release.
+2. Run it. Playground opens, and appears in your Start menu and on your desktop.
+
+> [!NOTE]
+> The installer isn't signed, so Windows may say it protected your PC. If you trust it, choose **More info**, then **Run anyway**. Each release lists a SHA-256 checksum to compare your download with.
+
+<details>
+<summary><b>Build it yourself</b></summary>
+<br>
+
+This also needs [Node.js](https://nodejs.org) 22 or newer.
 
 ```powershell
 git clone https://github.com/Tusharkaushik1106/agent-playground.git
@@ -87,10 +100,9 @@ npm install
 npm run build
 ```
 
-Then run `dist\Playground Setup 1.0.0.exe`. Playground appears in your Start menu and on your desktop.
+The installer is then in `dist`. To run the app without installing it, use `npm start`.
 
-> [!NOTE]
-> The installer isn't signed, so Windows may ask before running it. To try the app without installing, use `npm start`.
+</details>
 
 Closing the window leaves busy agents working in the tray. With nothing to do, it shuts down by itself after a minute.
 
