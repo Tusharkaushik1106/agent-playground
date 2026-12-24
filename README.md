@@ -49,9 +49,11 @@ Claude and Codex can pass context to each other.
 
 ### Talk to your agents
 
-<img src="docs/conversation.webp" alt="A conversation, with the agent sitting on the edge of the sheet" width="100%">
+<img src="docs/conversation.webp" alt="A conversation, with your other agents listed on the left" width="100%">
 
-Steps fold into one line, with diffs and output a click away. Approvals, questions and plans appear in the conversation. Attach files, or preview the pages, images and documents an agent makes beside the chat.
+Your other agents are listed on the left, grouped by project, so you can go from one conversation to the next. Replies flow in smoothly, and stay where you are when you scroll back to read.
+
+Steps fold into one line, with diffs and output a click away. Code is shown in colour with a copy button. Approvals, questions and plans appear in the conversation. Attach files, or preview the pages, images and documents an agent makes beside the chat.
 
 ### Use commands as you do in the command line
 
@@ -116,7 +118,8 @@ Closing the window leaves busy agents working in the tray. With nothing to do, i
 | <kbd>/</kbd> | Message the main agent |
 | <kbd>S</kbd> | Sort everyone into a line, with an undo |
 | <kbd>T</kbd> | Pull a thread from the selected agent |
-| <kbd>Esc</kbd> | Close whatever is open |
+| <kbd>Esc</kbd> | Close whatever is open, or go back to the canvas |
+| <kbd>Ctrl</kbd> <kbd>B</kbd> | In a conversation, hide or show the list of agents |
 | Right-click | Add an agent there, or change the one you clicked |
 | Scroll, drag, double-click | Zoom, move around, see everyone |
 
