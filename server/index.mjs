@@ -360,6 +360,7 @@ const api = {
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' }
 const LIBS = {
   '/lib/marked.js': 'node_modules/marked/lib/marked.esm.js',
+  '/lib/highlight.js': 'node_modules/@highlightjs/cdn-assets/es/highlight.min.js',
   '/lib/purify.js': 'node_modules/dompurify/dist/purify.es.mjs',
   '/lib/geist.woff2': 'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
   '/lib/geist-mono.woff2': 'node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2',
