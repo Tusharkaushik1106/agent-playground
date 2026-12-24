@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<title>Playground</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main id="stage" aria-label="Canvas">
+  <div id="world"><svg id="edges" aria-hidden="true"><defs></defs></svg></div>
+  <button id="empty" hidden><span class="art"></span><span>Add an agent to get started</span></button>
+</main>
+
+<div id="dock">
+  <button id="said" hidden aria-label="Open the main agent"><span id="said-text"></span></button>
+  <div class="bar">
+    <button id="plus" class="key" aria-label="Add an agent" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>
+    </button>
+    <button id="to" class="to" aria-haspopup="menu" hidden></button>
+    <form id="tell"><input id="tell-text" autocomplete="off" aria-label="Message the main agent" placeholder="Ask the main agent anything"><button class="key go-key" aria-label="Send"><svg viewBox="0 0 20 20"><path d="M10 16V4.5M5 9.5l5-5 5 5"/></svg></button></form>
+  </div>
+</div>
+<div id="tools">
+<button id="updates" class="text" hidden></button>
+<button id="sort" class="icon" aria-label="Sort everyone into a line" title="Sort into a line (S)" hidden>
+  <svg viewBox="0 0 20 20"><rect x="2.5" y="7" width="3.6" height="6" rx="1"/><rect x="8.2" y="7" width="3.6" height="6" rx="1"/><rect x="13.9" y="7" width="3.6" height="6" rx="1"/><path d="M3 16.5h14"/></svg>
+</button>
+<button id="fit" class="icon" aria-label="Show all agents" title="Show all agents" hidden>
+  <svg viewBox="0 0 20 20"><path d="M7 3H4a1 1 0 0 0-1 1v3M13 3h3a1 1 0 0 1 1 1v3M7 17H4a1 1 0 0 1-1-1v-3M13 17h3a1 1 0 0 0 1-1v-3"/></svg>
+</button>
+</div>
+
+<div id="picker" role="dialog" aria-label="Add an agent" hidden></div>
+
+<section id="chat" aria-label="Conversation" hidden>
+  <span class="perch"></span>
+  <div class="sheet">
+    <div class="talk">
+    <header>
+      <div class="who"><input class="title" aria-label="Agent name" spellcheck="false" maxlength="60"><span class="path"></span></div>
+      <span class="usage" hidden><span class="meter"><i></i></span><span class="tokens"></span></span>
+      <button class="icon" data-side="controls" aria-pressed="false" aria-label="Session and commands" title="Session and commands"><svg viewBox="0 0 20 20"><path d="M4 6h7M15 6h1M4 14h1M9 14h7M13 4v4M7 12v4"/></svg></button>
+      <button class="icon" data-side="preview" aria-pressed="false" aria-label="Preview" title="Preview pages and files"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M11.5 4v12"/></svg></button>
+      <button class="icon expand" aria-label="Fill the window" title="Fill the window"><svg viewBox="0 0 20 20"><path d="M11.5 4H16v4.5M16 4l-5 5M8.5 16H4v-4.5M4 16l5-5"/></svg></button>
+      <button class="icon minimize" aria-label="Minimize to the canvas" title="Minimize (Esc)"><svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+    </header>
+    <div class="scroll"><div class="col" role="log"></div></div>
+    <footer></footer>
+    </div>
+    <aside class="side" aria-label="Side panel" hidden></aside>
+  </div>
+</section>
+
+<div id="wardrobe" role="dialog" aria-label="Outfits" hidden></div>
+<div id="menu" role="menu" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
