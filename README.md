@@ -63,6 +63,8 @@ Type `/` and use the arrows, <kbd>Tab</kbd> and <kbd>Enter</kbd>.
 
 `/model` `/effort` `/usage` `/context` `/permissions` `/mcp` `/resume` `/agents` `/skills` `/outfit` `/help`, plus every command and skill Claude Code offers in that folder.
 
+New Claude chats start on Opus 5.6 with high effort, in Auto: Claude decides what is safe to do without asking. Change any of them under the message box, and that chat keeps your choice.
+
 ### Give one agent a team
 
 A **main agent** can see and direct everyone. It starts agents, gives them work, passes context between them and tells you what came back. Have as many as you like, each with its own team.

@@ -2,6 +2,7 @@
 // line opens its command screen. "Preview" shows pages, files and websites.
 import { state, call, act } from './app.js'
 import { OWN } from './screens.js'
+import { findModel, withModel } from './models.js'
 import { $, el, openMenu, usage, markdown, short } from './ui.js'
 
 const ICONS = {
@@ -64,19 +65,19 @@ export class Side {
   /** The agent changed: refresh what depends on it, without disturbing a search or a page in view. */
   update() {
     if (this.tab !== 'controls') return
-    const key = JSON.stringify([this.agent.id, this.agent.model, this.agent.effort, this.agent.mode, this.agent.main, state.models[this.agent.kind]?.length])
+    const key = JSON.stringify([this.agent.id, this.agent.model, this.agent.effort, this.agent.mode, this.agent.main, this.models().length])
     if (this.key !== key) return this.controls()
     this.meter()
   }
 
   // ── Controls ───────────────────────────────────────────────────────────
 
-  models() { return state.models[this.agent.kind] || [] }
-  model() { const a = this.agent; return this.models().find(m => m.id === (a.model || 'default')) || this.models().find(m => m.real === a.model) || (a.model ? { id: a.model, name: a.model, efforts: ['low', 'medium', 'high', 'xhigh', 'max'] } : null) }
+  models() { return withModel(state.models[this.agent.kind] || [], this.agent.model) }
+  model() { return findModel(this.models(), this.agent.model) }
 
   modelMenu(at) {
-    const a = this.agent, all = this.models(), pick = id => () => act('model', { id: a.id, model: id === 'default' ? '' : id })
-    const row = m => ({ label: m.name, note: m.note, on: (a.model || 'default') === m.id || (!a.model && m.id === ''), run: pick(m.id) })
+    const a = this.agent, all = this.models(), now = this.model()?.id || '', pick = id => () => act('model', { id: a.id, model: id === 'default' ? '' : id })
+    const row = m => ({ label: m.name, note: m.note, on: m.id === now, run: pick(m.id) })
     const list = [...(all.some(m => m.id === 'default') ? [] : [{ id: '', name: 'Default model' }]), ...all.filter(m => !m.older)]
     openMenu(at, [...list.map(row),
       all.some(m => m.older) && { label: 'Older models', run: () => openMenu(at, all.filter(m => m.older).map(row)) },

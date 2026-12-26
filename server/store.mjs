@@ -13,6 +13,15 @@ const MAX_ITEMS = 1500
 export const CONTEXT_LIMIT = 700_000
 const NEARLY_FULL = .9
 
+/** How every new Claude chat starts. Each can be changed in the chat. Codex has its own models and no Auto, so it starts plain. */
+export const CLAUDE_START = { model: 'claude-opus-5-6', effort: 'high', mode: 'auto', preset: true }
+
+/** The settings a Claude chat hands to one that carries on from it. In a chat older than CLAUDE_START, a blank was never a choice. */
+export function carried({ model, effort, mode, preset }) {
+  if (preset) return { model, effort, mode }
+  return { ...(model && { model }), ...(effort && { effort }), ...(mode !== 'default' && { mode }) }
+}
+
 export const uid = () => randomUUID().slice(0, 8)
 
 /** First line of a message, cut at a word, for labels under an agent. */
@@ -82,7 +91,9 @@ export class Store extends EventEmitter {
       id: uid(), kind: 'claude', name: '', folder: '', x: null, y: null,
       main: false, lead: null, quiet: false, sub: false, parent: null, status: 'idle', activity: '', look: '',
       mode: 'default', model: '', effort: '', sessionId: null, unseen: false, hidden: false,
-      createdAt: Date.now(), items: [], ...fields,
+      createdAt: Date.now(), items: [],
+      ...((fields.kind || 'claude') === 'claude' && !fields.sub && CLAUDE_START), // a subagent's settings are its agent's
+      ...fields,
     }
     this.agents.set(a.id, a)
     this.emit('agent', a)
