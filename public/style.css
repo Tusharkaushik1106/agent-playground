@@ -259,8 +259,9 @@ svg { display: block; }
 
 /* Canvas */
 #sky { position: fixed; inset: 0; overflow: hidden; background: var(--dusk); }
-/* Faint dust, in two depths that drift at different speeds as you pan */
-#sky canvas { position: absolute; left: 0; top: 0; }
+/* Snow, over the background and under everything else, here and in the conversation */
+.snowfall { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; }
+.sheet .snowfall { opacity: .75; } /* quieter behind words */
 /* Fine grain breaks up the banding that wide, dark gradients show */
 #sky::after { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
 #stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
@@ -418,7 +419,7 @@ body.chatting #dock, body.chatting #tools { opacity: 0; pointer-events: none; }
 
 /* Conversation: a sheet that grows out of its character, which sits on the top edge */
 #chat { position: fixed; inset: 0; z-index: 10; --side: 316px; --rail: 264px; --well: #141514; --lift: #232523; --ink: #e9e7e1; --quiet: #a3a19a; --faint: #7d7b75; --soft: var(--quiet); --text: var(--ink); color: var(--ink); letter-spacing: 0; }
-.sheet { position: absolute; inset: 0; display: flex; overflow: hidden; background: var(--dusk), var(--page); }
+.sheet { position: absolute; inset: 0; isolation: isolate; display: flex; overflow: hidden; background: var(--dusk), var(--page); }
 .talk { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 
 /* Your agents, down the left */
