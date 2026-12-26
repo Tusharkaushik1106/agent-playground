@@ -92,7 +92,7 @@ const SCREENS = {
     open(a, s) {
       let effort = a.effort, older = false
       const draw = at => {
-        const all = chat.side.models(), list = all.filter(m => older || !m.older)
+        const all = chat.side.models(), list = all.filter(m => older || !m.older), now = chat.side.model()?.id
         const levels = m => m?.efforts || []
         const top = el('div', { class: 'under' }), paint = () => {
           const m = list[s.at], ls = levels(m)
@@ -100,7 +100,7 @@ const SCREENS = {
         }
         s.draw({
           title: 'Choose a model', at,
-          rows: [...list.map(m => ({ label: m.name, note: m.note, on: (a.model || 'default') === m.id, run: async () => {
+          rows: [...list.map(m => ({ label: m.name, note: m.note, on: m.id === now, run: async () => {
             s.close()
             await act('model', { id: a.id, model: m.id === 'default' ? '' : m.id })
             if (effort !== a.effort) act('effort', { id: a.id, effort: levels(m).includes(effort) ? effort : '' })

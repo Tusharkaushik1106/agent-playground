@@ -5,7 +5,7 @@ import path from 'node:path'
 import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { WebSocketServer } from 'ws'
-import { Store, DATA_DIR, brief, tidyName } from './store.mjs'
+import { Store, DATA_DIR, brief, tidyName, carried } from './store.mjs'
 import { ClaudeDriver, Asks } from './claude.mjs'
 import { CodexDriver } from './codex.mjs'
 import { MainAgent } from './main-agent.mjs'
@@ -307,7 +307,7 @@ const api = {
     threads.check(a)
     const top = store.root(a), same = kind === a.kind
     const b = actions.create({ kind, folder: a.folder, lead: top.main ? top.id : top.lead, ...spot(x, y) })
-    store.patch(b, { name: brief(`${a.name} next`, 40), ...(same && { model: a.model, effort: a.effort }) })
+    store.patch(b, { name: brief(`${a.name} next`, 40), ...(same && (kind === 'claude' ? carried(top) : { model: a.model, effort: a.effort })) })
     try { return { id: b.id, ...await threads.connect(a, b) } }
     catch (err) { store.remove(b.id); throw err }
   },

@@ -4,6 +4,7 @@ import { query, listSessions, getSessionMessages, forkSession } from '@anthropic
 import { agentEnv, findClaude } from './env.mjs'
 import { describeClaudeTool } from './describe.mjs'
 import { brief, uid, NAMING } from './store.mjs'
+import { modelName } from '../public/models.js'
 import os from 'node:os'
 import { openTerminal } from './files.mjs'
 
@@ -71,13 +72,16 @@ export class ClaudeDriver {
 
   async learnModels(s) {
     try {
-      const list = (await s.q.supportedModels()).map(m => ({ id: m.value, real: m.resolvedModel, name: m.displayName, note: m.description, efforts: m.supportedEffortLevels || [], older: !!m.overflow }))
+      // A model it runs but doesn't list may come back under its bare id, for this session only.
+      const bare = m => m.displayName === m.value, ours = m => NEWER.some(([id]) => id === m.value)
+      const list = (await s.q.supportedModels()).filter(m => !(bare(m) && ours(m))).map(m => ({ id: m.value, real: m.resolvedModel, name: bare(m) ? modelName(m.value) : m.displayName, note: m.description, efforts: m.supportedEffortLevels || [], older: !!m.overflow }))
       if (!list.length) return
       for (const [id, name, family] of NEWER) {
         const at = list.findIndex(m => m.id === family)
-        if (at < 0 || list.some(m => m.real === id)) continue
+        if (at < 0 || list.some(m => m.id !== 'default' && m.real === id)) continue
         const now = list[at]
-        list.splice(at, 0, { id, real: id, name, note: now.note, efforts: now.efforts, older: false })
+        // The note can name the older version and its price: keep the part that says what it is for.
+        list.splice(at, 0, { id, real: id, name, note: (now.note || '').split(' · ').find(x => !/\d/.test(x)) || '', efforts: now.efforts, older: false })
       }
       this.hooks.models('claude', list)
     } catch {}
@@ -397,6 +401,11 @@ export class ClaudeDriver {
     switch (m.subtype) {
       case 'init':
         store.patch(a, { sessionId: m.session_id })
+        // Where Auto is turned off, Claude Code quietly asks first instead. Show what it really does.
+        if (a.mode === 'auto' && m.permissionMode === 'default') {
+          store.patch(a, { mode: 'default' })
+          store.item(a, { type: 'notice', tone: 'warn', text: 'Auto isn’t available here, so Claude will ask first.' })
+        }
         return
       case 'compact_boundary':
         store.context(a, m.compact_metadata?.post_tokens, a.context?.limit)
@@ -456,8 +465,9 @@ export class ClaudeDriver {
     if (name === 'ExitPlanMode') {
       const answer = await this.asks.ask(targets, { kind: 'plan', plan: input.plan || '' }, o.signal)
       if (answer?.choice !== 'allow') return { behavior: 'deny', message: answer?.note || 'The user wants to keep planning. Wait for their feedback.' }
-      this.store.patch(a, { mode: 'acceptEdits' })
-      return { behavior: 'allow', updatedInput: input, updatedPermissions: [{ type: 'setMode', mode: 'acceptEdits', destination: 'session' }] }
+      const mode = a.mode === 'auto' ? 'auto' : 'acceptEdits' // Claude can choose to plan by itself; that doesn't end Auto
+      this.store.patch(a, { mode })
+      return { behavior: 'allow', updatedInput: input, updatedPermissions: [{ type: 'setMode', mode, destination: 'session' }] }
     }
 
     // You attached it, so reading it needs no further permission.
